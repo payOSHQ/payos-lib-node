@@ -35,6 +35,7 @@ async function main() {
           price: 25000,
           unit: 'piece',
           taxPercentage: 10,
+          itemCode: 'SP-001',
         },
         {
           name: 'Screen Protector',
@@ -42,6 +43,7 @@ async function main() {
           price: 15000,
           unit: 'piece',
           taxPercentage: 10,
+          itemCode: 'SP-002',
         },
         {
           name: 'Wireless Charger',
@@ -49,6 +51,7 @@ async function main() {
           price: 50000,
           unit: 'piece',
           taxPercentage: 10,
+          itemCode: 'SP-003',
         },
       ],
 
