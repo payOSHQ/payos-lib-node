@@ -112,7 +112,7 @@ export type PaymentLinkStatus =
   | 'PROCESSING'
   | 'FAILED';
 
-export type TaxPercentage = -2 | -1 | 0 | 5 | 10;
+export type TaxPercentage = -2 | -1 | 0 | 5 | 8 | 10;
 
 export type PaymentLinkItem = {
   name: string;
@@ -120,6 +120,8 @@ export type PaymentLinkItem = {
   price: number;
   unit?: string;
   taxPercentage?: TaxPercentage;
+  /** Product code, at most 50 characters. Used for e-invoice integration. */
+  itemCode?: string;
 };
 
 export type InvoiceRequest = {

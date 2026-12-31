@@ -95,8 +95,15 @@ describe('PaymentRequests', () => {
         buyerPhone: '0123456789',
         buyerAddress: 'buyer address',
         items: [
-          { name: 'product 1', quantity: 1, price: 1000, unit: 'piece', taxPercentage: 10 },
-          { name: 'product 2', quantity: 1, price: 2000, unit: 'piece', taxPercentage: 10 },
+          {
+            name: 'product 1',
+            quantity: 1,
+            price: 1000,
+            unit: 'piece',
+            taxPercentage: 10,
+            itemCode: 'SP-001',
+          },
+          { name: 'product 2', quantity: 1, price: 2000, unit: 'piece', taxPercentage: 8 },
         ],
         invoice: { buyerNotGetInvoice: false, taxPercentage: 10 },
       };
@@ -139,6 +146,11 @@ describe('PaymentRequests', () => {
 
       expect(result).toEqual(mockResponse);
       expect(result.amount).toBe(3300);
+
+      const sentBody = JSON.parse(mockFetch.mock.calls[0][1].body);
+      expect(sentBody.items[0].itemCode).toBe('SP-001');
+      expect(sentBody.items[1]).not.toHaveProperty('itemCode');
+      expect(sentBody.items[1].taxPercentage).toBe(8);
     });
   });
 
